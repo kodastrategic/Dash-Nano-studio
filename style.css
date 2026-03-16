@@ -1,0 +1,159 @@
+:root {
+    --bg-black: #050505;
+    --card-dark: #121212;
+    --accent-blue: #0071e3;
+    --accent-blue-hover: #0077ed;
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --border-color: #27272a;
+    --input-bg: #18181b;
+    --danger-red: #ef4444;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-black); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+#app-container { display: flex; flex-direction: column; width: 100%; height: 100%; }
+
+/* --- General View Styling --- */
+.view { display: none; width: 100%; height: 100%; flex-direction: column; }
+.view.active { display: flex; }
+
+/* --- Dashboard Top Navigation --- */
+.dashboard-top-nav {
+    height: 60px;
+    background: #000;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+}
+
+.dashboard-top-nav h1 { font-size: 20px; font-weight: 700; color: var(--text-main); margin: 0; }
+.dashboard-top-nav .nav-right { display: flex; gap: 15px; }
+.nav-icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.nav-icon-btn:hover { color: var(--accent-blue); }
+
+/* --- Dashboard Cards Grid --- */
+.dashboard-cards-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Default 3 columns */
+    gap: 30px;
+    padding: 40px;
+    overflow-y: auto;
+    background-image: radial-gradient(circle at 50% 0%, #1c1c1e 0%, #050505 100%);
+}
+
+/* Adjust grid for large card (2 cols + 1 large) */
+.dashboard-cards-grid.has-large-card {
+    grid-template-areas:
+        "card1 card2 card3"
+        "card4 card4 card4";
+}
+
+/* --- Dashboard Card Styling --- */
+.dashboard-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16/9;
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    background-size: cover;
+    background-position: center;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-blue-hover);
+}
+
+.dashboard-card.large {
+    grid-area: card4; /* Position for the large card */
+    aspect-ratio: 14/3; /* Reduced height */
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+    z-index: 1;
+}
+
+.dashboard-card .card-title {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 20px;
+}
+
+/* --- Module Top Navigation --- */
+.module-top-nav {
+    height: 60px;
+    background: #000;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 20px;
+    z-index: 100;
+}
+.module-top-nav h1 { font-size: 20px; font-weight: 700; color: var(--text-main); margin: 0; }
+
+.nav-back-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nav-back-btn:hover { color: white; border-color: var(--accent-blue); background-color: rgba(0, 113, 227, 0.1); }
+
+/* --- Module Content --- */
+.module-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-image: radial-gradient(circle at 50% 0%, #1c1c1e 0%, #050505 100%);
+    padding: 20px;
+}
+
+.module-content-iframe {
+    padding: 0;
+    background: none;
+}
+
+#image-gen-iframe {
+    width: 100%;
+    height: 100%;
+    border: none; /* Remove iframe border */
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koda Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view active">
+            <nav class="dashboard-top-nav">
+                <div class="nav-left">
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="nav-right">
+                    <button class="nav-icon-btn">🔔</button>
+                    <button class="nav-icon-btn">⚙️</button>
+                </div>
+            </nav>
+            <div class="dashboard-cards-grid" id="dashboard-cards-grid">
+                <!-- Cards will be inserted here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Module Views (initially hidden) -->
+        <div id="tasks-view" class="module-view" style="display:none;">
+            <nav class="module-top-nav">
+                <button class="nav-back-btn" onclick="app.showDashboard()">← Voltar</button>
+                <h1>Tarefas</h1>
+            </nav>
+            <div class="module-content">
+                <p>Conteúdo do módulo de Tarefas</p>
+            </div>
+        </div>
+
+        <div id="finance-view" class="module-view" style="display:none;">
+            <nav class="module-top-nav">
+                <button class="nav-back-btn" onclick="app.showDashboard()">← Voltar</button>
+                <h1>Financeiro</h1>
+            </nav>
+            <div class="module-content">
+                <p>Conteúdo do módulo Financeiro</p>
+            </div>
+        </div>
+
+        <div id="journal-view" class="module-view" style="display:none;">
+            <nav class="module-top-nav">
+                <button class="nav-back-btn" onclick="app.showDashboard()">← Voltar</button>
+                <h1>Diário</h1>
+            </nav>
+            <div class="module-content">
+                <p>Conteúdo do módulo Diário</p>
+            </div>
+        </div>
+
+        <!-- Image Generator Module (as an iframe) -->
+        <div id="image-gen-view" class="module-view" style="display:none;">
+            <nav class="module-top-nav">
+                <button class="nav-back-btn" onclick="app.showDashboard()">← Voltar</button>
+                <h1>Geração de Imagens</h1>
+            </nav>
+            <div class="module-content module-content-iframe">
+                <iframe id="image-gen-iframe" src="./modules/image-generator/index.html" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
